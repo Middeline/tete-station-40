@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tete Station 40</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Videojuego 3D para el móvil con seis minijuegos cortos: carreras de karts, batalla de tanques, mundo abierto en Blanes, battle royale, conducción realista en circuito y un descenso de esquí. Regalo de cumpleaños de una familia, con interfaz de consola, trofeos y controles táctiles.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a1030">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Saira:ital,wdth,wght@0,75..125,400..900;1,75..125,400..900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="touch"></div>
+<div id="hud"></div>
+<div id="btns"></div>
+<div id="bark"></div>
+<div id="tip"></div>
+<div id="big"></div>
+<button id="pausa" aria-label="Pausa"><i></i><i></i></button>
+<div id="fade"></div>
+
+<section id="boot"><div class="bt"><h1>Tete Station <b>40</b></h1><p>40 años de desarrollo. Un solo jugador posible.</p><button id="arranca" disabled>Cargando…</button><small>Mejor en horizontal y con sonido</small></div></section>
+
+<section id="home" hidden>
+  <div id="art"></div>
+  <header><div class="yo"><canvas id="ava" width="96" height="96"></canvas><div><b>Tete</b><span>Nivel 40</span></div></div><claude-share></claude-share><button id="bTro"></button><button id="bSnd">Sonido: sí</button></header>
+  <main>
+    <div id="fila" class="scrolls" role="tablist"></div>
+    <div id="ficha"><h2></h2><p class="d"></p><p class="c"></p><div class="acc"><button id="jugar">Jugar</button><span id="rec"></span></div></div>
+  </main>
+</section>
+
+<section id="load" hidden><div><h3></h3><p></p><u><i></i></u></div></section>
+<section id="menu" class="capa" hidden><div class="caja"><h3>Pausa</h3><button data-a="seguir">Seguir</button><button data-a="repetir">Volver a empezar</button><button data-a="salir">Salir al menú</button></div></section>
+<section id="fin" class="capa" hidden><div class="caja res"><h3></h3><p class="sub"></p><ul></ul><div class="dos"><button data-a="repetir">Otra vez</button><button data-a="sig" class="pri">Siguiente</button></div><button data-a="salir" class="txt">Menú</button></div></section>
+<section id="trofeos" class="capa" hidden><div class="caja lista"><h3>Trofeos</h3><ul class="scrolls"></ul><button data-a="cerrar">Cerrar</button></div></section>
+<div id="toast"><i></i><div><span>Has ganado un trofeo</span><b></b></div></div>
+<noscript>Este juego necesita JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
