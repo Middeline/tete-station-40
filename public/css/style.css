@@ -83,3 +83,7 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
 #big.abajo{top:auto!important;bottom:calc(5% + var(--sab))}
 #bark,#tip{width:max-content}
 @media(orientation:portrait){.bc{bottom:calc(232px + var(--sab))}#tip{bottom:calc(330px + var(--sab))}}
+
+.gob{width:min(46vw,420px)}.gca{position:absolute;left:0;right:0;bottom:calc(26px + var(--sab,0px))}
+@media(orientation:portrait){.gob{left:auto;right:12px;transform:none;width:calc(100vw - 184px);text-align:right}.gca{bottom:calc(290px + var(--sab,0px))}}
+.gob #ob,.gob #di{width:auto;white-space:normal;transform:none;position:static}
