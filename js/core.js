@@ -26,10 +26,12 @@ export function resize(cam){
 export function fov(cam,base){const a=view.w/view.h;const v=a>=1.5?base:2*Math.atan(Math.tan(base*Math.PI/360)*Math.min(1.5/a,1.75))*180/Math.PI;
   if(Math.abs(cam.fov-v)>.05||Math.abs(cam.aspect-a)>.001){cam.fov=v;cam.aspect=a;cam.updateProjectionMatrix()}}
 // Si el móvil va justo, baja la resolución sola
-let acc=0,n=0;
+let acc=0,n=0,lastF=0,from=0,capped=0;
 export function adapt(dt){acc+=dt;n++;if(acc>1.5){const f=n/acc;acc=n=0;
-  if(f<42&&quality.pr>.8){quality.pr=Math.max(.8,quality.pr*.85);resize()}
-  else if(f>57&&quality.pr<Math.min(maxPR,1.75)&&(quality.up=(quality.up||0)+1)>6){quality.up=0;quality.pr=Math.min(maxPR,1.75,quality.pr*1.1);resize()}}}
+  // si bajar no ayuda es que la pantalla va limitada (ahorro de batería): se recupera la nitidez
+  if(from&&!capped&&f<lastF*1.08&&f>27){capped=1;quality.pr=from;from=0;resize();return}
+  if(f<(capped?26:42)&&quality.pr>.8){if(!from)from=quality.pr;lastF=f;quality.pr=Math.max(.8,quality.pr*.8);resize()}
+  else{from=0;if(f>57&&quality.pr<Math.min(maxPR,1.75)&&(quality.up=(quality.up||0)+1)>6){quality.up=0;quality.pr=Math.min(maxPR,1.75,quality.pr*1.1);resize()}}}}
 
 /* ---------- Controles ---------- */
 export const input={x:0,y:0,rx:0,ry:0,lx:0,ly:0,rdown:false,b:{},p:{},keys:{},cfg:{}};
